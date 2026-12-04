@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "total_entries": 8,
   "entries": [
     {
@@ -21,6 +21,11 @@
         "J-001",
         "PIT-001",
         "BP-001"
+      ],
+      "backlinks": [
+        "BP-001",
+        "J-001",
+        "PIT-001"
       ],
       "superseded_by": "",
       "path": "03-knowledge-base/04-decisions/ADR-001-tiered-tool-output-and-state-anchor.md"
@@ -44,7 +49,12 @@
       ],
       "related": [
         "BP-001",
-        "BP-002"
+        "BP-002",
+        "PIT-002"
+      ],
+      "backlinks": [
+        "BP-002",
+        "PIT-002"
       ],
       "superseded_by": "",
       "path": "03-knowledge-base/04-decisions/ADR-002-cross-project-kb-engine-and-gated-sync.md"
@@ -69,6 +79,12 @@
         "PIT-001",
         "ADR-001"
       ],
+      "backlinks": [
+        "ADR-001",
+        "ADR-002",
+        "J-001",
+        "PIT-001"
+      ],
       "superseded_by": "",
       "path": "03-knowledge-base/05-best-practices/BP-001-aci-tool-output-snr.md"
     },
@@ -88,7 +104,14 @@
         "sha-pinning",
         "least-privilege"
       ],
-      "related": [],
+      "related": [
+        "ADR-002",
+        "PIT-002"
+      ],
+      "backlinks": [
+        "ADR-002",
+        "PIT-002"
+      ],
       "superseded_by": "",
       "path": "03-knowledge-base/05-best-practices/BP-002-github-actions-supply-chain-hardening.md"
     },
@@ -113,6 +136,12 @@
         "ADR-001",
         "BP-001"
       ],
+      "backlinks": [
+        "ADR-001",
+        "BP-001",
+        "PIT-001",
+        "SPARK-001"
+      ],
       "superseded_by": "",
       "path": "01-journeys/J-001-long-horizon-context-snr.md"
     },
@@ -135,6 +164,11 @@
         "J-001",
         "ADR-001",
         "BP-001"
+      ],
+      "backlinks": [
+        "ADR-001",
+        "BP-001",
+        "J-001"
       ],
       "superseded_by": "",
       "path": "02-field-notes/pitfalls/PIT-001-raw-tool-output-bloats-context.md"
@@ -159,6 +193,10 @@
         "BP-002",
         "ADR-002"
       ],
+      "backlinks": [
+        "ADR-002",
+        "BP-002"
+      ],
       "superseded_by": "",
       "path": "02-field-notes/pitfalls/PIT-002-vitepress-inline-code-vue-mustache-collision.md"
     },
@@ -177,6 +215,9 @@
         "long-horizon"
       ],
       "related": [
+        "J-001"
+      ],
+      "backlinks": [
         "J-001"
       ],
       "superseded_by": "",

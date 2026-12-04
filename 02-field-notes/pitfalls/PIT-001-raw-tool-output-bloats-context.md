@@ -12,8 +12,10 @@ related: ["J-001", "ADR-001", "BP-001"]
 # PIT-001：全量保留原始 Tool JSON 输出导致注意力塌缩与幻觉重试
 
 - **日期**：2026-12-05
-- **类型**：`🪤 踩坑实录 (Pitfall)`
-- **关联推演**：[J-001：长周期工具调用 Agent 的上下文抗稀释推演](../../01-journeys/J-001-long-horizon-context-snr.md)
+- **类型**：`PITFALL`
+- **状态**：`Verified`
+- **所属领域**：`ACI 工具设计` · `Context 工程`
+- **关联脉络**：[J-001](../../01-journeys/J-001-long-horizon-context-snr.md) · [ADR-001](../../03-knowledge-base/04-decisions/ADR-001-tiered-tool-output-and-state-anchor.md) · [BP-001](../../03-knowledge-base/05-best-practices/BP-001-aci-tool-output-snr.md)
 
 ---
 

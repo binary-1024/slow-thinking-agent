@@ -1,6 +1,7 @@
 # ⚙️ 03-engineering：工程化设计
 
 > **决定一个 Agent 是「惊艳的 Demo」还是「可靠的生产系统」，90% 取决于这一层。**
+> 模板：[engineering.md](../../templates/engineering.md)（卡片前缀 `ENG-xxx`）
 
 ---
 
@@ -19,4 +20,8 @@
 - *（暂无 `ENG-xxx` 条目，可通过全局 `agent-kb` Skill 或 `scripts/kb.py ingest` 自动入库）*
 <!-- KB-AUTO-INDEX:END -->
 
-- 跨域延伸阅读：[BP-001：ACI 工具返回值与报错信息的信噪比设计准则](../05-best-practices/BP-001-aci-tool-output-snr.md)
+- 跨域延伸阅读：
+  - [BP-001：ACI 工具返回值与报错信息的信噪比设计准则](../05-best-practices/BP-001-aci-tool-output-snr.md)
+  - [BP-002：GitHub Actions 供应链与自动化流水线安全基线准则](../05-best-practices/BP-002-github-actions-supply-chain-hardening.md)
+  - [ADR-002：跨项目经验沉淀 CLI 引擎与四重门禁架构](../04-decisions/ADR-002-cross-project-kb-engine-and-gated-sync.md)
+  - [PIT-001：原始 Tool JSON 打爆上下文](../../02-field-notes/pitfalls/PIT-001-raw-tool-output-bloats-context.md) · [PIT-002：VitePress 行内双花括号编译冲突](../../02-field-notes/pitfalls/PIT-002-vitepress-inline-code-vue-mustache-collision.md)

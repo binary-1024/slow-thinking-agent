@@ -1,14 +1,28 @@
-# [WIN / PIT / DISC]-XXX：【一句话点明现象与核心结论】
+---
+id: "PIT-XXX"
+type: "PITFALL"
+title: "【一句话点明现象与核心结论】"
+date: "2026-12-05"
+status: "Verified"
+domains: ["工程化设计"]
+tags: ["field-note"]
+related: []
+---
+
+# PIT-XXX：【一句话点明现象与核心结论】
+
+> 注：Frontmatter 中 `type` 按归属子目录严格填写大写枚举：`"WIN"`（放入 `wins/WIN-XXX-*.md`）、`"PITFALL"`（放入 `pitfalls/PIT-XXX-*.md`）或 `"DISCOVERY"`（放入 `discoveries/DISC-XXX-*.md`）。推荐优先使用 `kb.py ingest` 自动生成。
 
 - **日期**：YYYY-MM-DD
-- **类型**：`✅ 好经验 (Win)` | `🪤 踩坑实录 (Pitfall)` | `🔭 新发现 (Discovery)`
-- **关联推演 / 项目**：`J-XXX`
+- **类型**：`PITFALL`
+- **状态**：`Verified`
+- **所属领域**：`工程化设计`
 
 ---
 
 ## 1. 现场还原（What Happened）
 
-- **具体现象**：当时观察到了什么结果、报错或反常行为？（尽量附真实 Trace 特征、输入输出对比或定量表现）
+- **具体现象**：当时观察到了什么结果、报错或反常行为？（附脱敏后的真实特征、输入输出对比或定量表现）
 - **发现背景**：在什么模型、什么工具链、多大上下文或什么并发条件下触发的？
 
 ---
@@ -35,4 +49,4 @@
 
 - **改动前**：
 - **改动后**：
-- **后续流转**：是否需要沉淀或更新至 [`03-knowledge-base`](../03-knowledge-base/README.md)？
+- **后续流转**：评估是否进一步提炼为 `03-knowledge-base` 中的 `ADR-XXX` 或 `BP-XXX`。

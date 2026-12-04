@@ -11,9 +11,11 @@ related: ["J-001", "PIT-001", "ADR-001"]
 
 # BP-001：ACI（Agent-Computer Interface）工具返回值与报错信息的信噪比设计准则
 
+- **日期**：2026-12-05
+- **类型**：`BP`
+- **状态**：`实战反复验证`
 - **所属领域**：`ACI 工具设计` · `Context 工程`
-- **置信度**：`实战反复验证`
-- **经验溯源**：提炼自 [J-001](../../01-journeys/J-001-long-horizon-context-snr.md) · [PIT-001](../../02-field-notes/pitfalls/PIT-001-raw-tool-output-bloats-context.md) · [ADR-001](../04-decisions/ADR-001-tiered-tool-output-and-state-anchor.md)
+- **关联脉络**：[J-001](../../01-journeys/J-001-long-horizon-context-snr.md) · [PIT-001](../../02-field-notes/pitfalls/PIT-001-raw-tool-output-bloats-context.md) · [ADR-001](../04-decisions/ADR-001-tiered-tool-output-and-state-anchor.md)
 
 ---
 

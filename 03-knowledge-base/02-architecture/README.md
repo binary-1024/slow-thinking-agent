@@ -1,6 +1,7 @@
 # 🏗️ 02-architecture：架构设计
 
 > **聚焦认知拓扑与控制流编排：用最简单的架构支撑刚好够用的自主性。**
+> 模板：[architecture.md](../../templates/architecture.md)（卡片前缀 `ARCH-xxx`）
 
 ---
 
@@ -18,3 +19,5 @@
 <!-- KB-AUTO-INDEX:START -->
 - *（暂无 `ARCH-xxx` 条目，可通过全局 `agent-kb` Skill 或 `scripts/kb.py ingest` 自动入库）*
 <!-- KB-AUTO-INDEX:END -->
+
+- 跨域延伸阅读：[J-001：长周期工具调用 Agent 的上下文抗稀释推演（Step 3 架构对比）](../../01-journeys/J-001-long-horizon-context-snr.md) · [ADR-001：双层上下文策略](../04-decisions/ADR-001-tiered-tool-output-and-state-anchor.md)

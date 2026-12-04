@@ -1,6 +1,8 @@
 name: Verify Security & Knowledge Base Integrity
 
 on:
+  push:
+    branches-ignore: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -36,7 +38,9 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Verify deterministic build with scripts disabled
+      - name: Verify deterministic build and built HTML links with scripts disabled
         run: |
           npm ci --ignore-scripts
+          npm audit --audit-level=moderate
           npm run docs:build
+          python3 scripts/kb.py verify --check-dist

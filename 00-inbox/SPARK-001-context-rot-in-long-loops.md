@@ -11,8 +11,11 @@ related: ["J-001"]
 
 # SPARK-001：为什么 Agent 调了十几次工具后开始胡言乱语、忘记最初目标？
 
-- **记录时间**：2026-12-05
-- **状态**：已升级为深度推演 ➔ [J-001：长周期工具调用 Agent 的上下文抗稀释推演](../01-journeys/J-001-long-horizon-context-snr.md)
+- **日期**：2026-12-05
+- **类型**：`SPARK`
+- **状态**：`Promoted to J-001`
+- **所属领域**：`Context 工程`
+- **关联脉络**：[J-001](../01-journeys/J-001-long-horizon-context-snr.md)
 
 ---
 

@@ -6,7 +6,7 @@ date: "2026-12-05"
 status: "实战反复验证"
 domains: ["工程化设计", "CI/CD 供应链安全"]
 tags: ["github-actions", "supply-chain", "sha-pinning", "least-privilege"]
-related: []
+related: ["ADR-002", "PIT-002"]
 ---
 
 # BP-002：GitHub Actions 供应链与自动化流水线安全基线准则
@@ -14,6 +14,7 @@ related: []
 - **日期**：2026-12-05
 - **类型**：`BP`
 - **状态**：`实战反复验证`
+- **关联脉络**：[ADR-002](../04-decisions/ADR-002-cross-project-kb-engine-and-gated-sync.md) · [PIT-002](../../02-field-notes/pitfalls/PIT-002-vitepress-inline-code-vue-mustache-collision.md)
 - **所属领域**：`工程化设计` · `CI/CD 供应链安全`
 
 ---

@@ -39,8 +39,10 @@ jobs:
       - name: Install locked dependencies with lifecycle scripts disabled
         run: npm ci --ignore-scripts
 
-      - name: Build VitePress static site
-        run: npm run docs:build
+      - name: Build VitePress static site and audit built HTML links
+        run: |
+          npm run docs:build
+          python3 scripts/kb.py verify --check-dist
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

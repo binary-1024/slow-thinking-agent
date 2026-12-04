@@ -1,8 +1,20 @@
+---
+id: "ADR-XXX"
+type: "ADR"
+title: "【用动宾短语写明决策，如：采用 X 机制替代 Y 处理 Z 问题】"
+date: "2026-12-05"
+status: "Accepted"
+domains: ["架构设计", "工程化设计"]
+tags: ["adr"]
+related: []
+---
+
 # ADR-XXX：【用动宾短语写明决策，如：采用 X 机制替代 Y 处理 Z 问题】
 
 - **日期**：YYYY-MM-DD
-- **状态**：`Proposed` | `Accepted` | `Superseded by ADR-YYY`
-- **关联脉络**：源自推演 `J-XXX` / 踩坑 `PIT-XXX`
+- **类型**：`ADR`
+- **状态**：`Accepted`
+- **所属领域**：`架构设计` · `工程化设计`
 
 ---
 
@@ -36,8 +48,7 @@
 
 ## 5. 重审与推翻条件（Revisit / Falsification Triggers）
 
-> 没有任何 Agent 决策是永久正确的。提前写下它的“保质期边界”：
+> 没有任何 Agent 决策是永久正确的。当以下前提发生变化时，应使用 `kb.py supersede` 将本决策演进替代：
 
-- 当以下任一前提发生变化时（例如：基础模型有效无损上下文突破 X、单次调用延迟降至 Y、或业务容错要求改变），应当重新评估甚至推翻本决策：
-  1. 
-  2. 
+1. 待补充重审触发条件 1
+2. 待补充重审触发条件 2

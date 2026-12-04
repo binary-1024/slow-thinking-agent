@@ -6,7 +6,7 @@ date: "2026-12-05"
 status: "Accepted"
 domains: ["工程化设计", "安全与隐私边界", "ACI 工具设计"]
 tags: ["cross-project-skill", "secret-scanning", "atomic-ingest", "markdown-sot"]
-related: ["BP-001", "BP-002"]
+related: ["BP-001", "BP-002", "PIT-002"]
 ---
 
 # ADR-002：采用「零依赖 CLI 引擎 + 四重安全脱敏门禁 + 预览后推送」支撑跨项目经验沉淀
@@ -15,7 +15,7 @@ related: ["BP-001", "BP-002"]
 - **类型**：`ADR`
 - **状态**：`Accepted`
 - **所属领域**：`工程化设计` · `安全与隐私边界` · `ACI 工具设计`
-- **关联脉络**：[BP-001](../05-best-practices/BP-001-aci-tool-output-snr.md) · [BP-002](../05-best-practices/BP-002-github-actions-supply-chain-hardening.md)
+- **关联脉络**：[BP-001](../05-best-practices/BP-001-aci-tool-output-snr.md) · [BP-002](../05-best-practices/BP-002-github-actions-supply-chain-hardening.md) · [PIT-002](../../02-field-notes/pitfalls/PIT-002-vitepress-inline-code-vue-mustache-collision.md)
 
 ---
 ## 1. 决策背景与核心矛盾（Context & Tension）

@@ -1,5 +1,6 @@
 # macOS & OS
 .DS_Store
+._*
 .AppleDouble
 .LSOverride
 
@@ -11,18 +12,22 @@ npm-debug.log*
 pnpm-debug.log*
 yarn-error.log*
 
-# Editor & Obsidian Local Workspace State
+# Editor & Obsidian Vault/Plugin Secrets (plugins/*/data.json may hold API keys)
 .vscode/
 .idea/
 *.swp
 *.swo
-.obsidian/workspace.json
-.obsidian/workspace-mobile.json
-.obsidian/cache
+.obsidian/
 
-# Environment, Python Bytecode & Temporary Files
+# Python, Test Caches, Credentials & Temporary Files
 __pycache__/
 *.py[cod]
+.venv/
+.pytest_cache/
+.coverage
 .env
 .env.*
+!.env.example
+*.pem
+*.key
 *.tmp

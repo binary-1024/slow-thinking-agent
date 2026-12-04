@@ -1,6 +1,7 @@
 # 🎯 01-scenarios：场景拆解与边界定义
 
 > **在画架构图之前，先把场景的物理规律摸透。选错战场，再精妙的 Agent 架构也是过度设计。**
+> 模板：[scenario.md](../../templates/scenario.md)（卡片前缀 `SCEN-xxx`）
 
 ---
 
@@ -19,3 +20,5 @@
 <!-- KB-AUTO-INDEX:START -->
 - *（暂无 `SCEN-xxx` 条目，可通过全局 `agent-kb` Skill 或 `scripts/kb.py ingest` 自动入库）*
 <!-- KB-AUTO-INDEX:END -->
+
+- 跨域延伸阅读：[J-001：长周期工具调用 Agent 的上下文抗稀释推演（Step 2 场景定界）](../../01-journeys/J-001-long-horizon-context-snr.md)

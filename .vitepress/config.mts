@@ -43,20 +43,22 @@ function collectReadmeRewrites(dir = ROOT_DIR, relPrefix = ''): Record<string, s
 }
 
 /**
- * 提取 Markdown 文件的首个一级标题作为侧边栏文案，无标题时回退至文件名。
+ * 剥离 YAML Frontmatter 与代码围栏后提取首个一级标题，消除 YAML/Bash `# 注释` 误匹配。
  */
 function extractTitle(absFilePath: string, fallback: string): string {
   try {
-    const content = fs.readFileSync(absFilePath, 'utf-8')
-    const match = content.match(/^#\s+(.+)$/m)
-    return match ? match[1].trim() : fallback
+    const raw = fs.readFileSync(absFilePath, 'utf-8')
+    const withoutFm = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '')
+    const withoutFences = withoutFm.replace(/^[ \t]*(`{3,}|~{3,})[\s\S]*?^[ \t]*\1/gm, '')
+    const match = withoutFences.match(/^#\s+(.+)$/m)
+    return match ? match[1].replace(/`([^`]*)`/g, '$1').trim() : fallback
   } catch {
     return fallback
   }
 }
 
 /**
- * 自动扫描指定相对目录下的所有 Markdown 文档生成侧边栏条目，新增笔记无需手改配置。
+ * 自动扫描指定相对目录下的所有 Markdown 文档生成侧边栏条目（启用数字自然排序，确保 J-2 在 J-10 前）。
  */
 function autoItems(relDir: string, overviewLabel = '目录概览'): DefaultTheme.SidebarItem[] {
   const absDir = path.join(ROOT_DIR, relDir)
@@ -72,7 +74,7 @@ function autoItems(relDir: string, overviewLabel = '目录概览'): DefaultTheme
     .readdirSync(absDir, { withFileTypes: true })
     .filter((e) => e.isFile() && e.name.endsWith('.md') && e.name !== 'README.md')
     .map((e) => e.name)
-    .sort((a, b) => a.localeCompare(b, 'zh-CN'))
+    .sort((a, b) => a.localeCompare(b, 'zh-CN', { numeric: true }))
 
   for (const file of files) {
     const slug = file.replace(/\.md$/, '')
@@ -102,12 +104,29 @@ export default defineConfig({
 
   markdown: {
     config(md) {
-      // 通用防撞机制：为所有行内代码 `...` 注入 v-pre，防止 Prompt 模板 `{{var}}` 或
-      // GitHub Actions 表达式 `${{ ... }}` 被 Vue 编译器误解析为动态 JS 插值而导致构建崩溃。
+      // 1. 为所有行内代码 `...` 注入 v-pre，防止 Prompt 模板 `{{var}}` 或 CI `${{ ... }}` 触发 Vue 插值编译崩溃
       const defaultCodeInline = md.renderer.rules.code_inline!
       md.renderer.rules.code_inline = (tokens, idx, options, env, self) => {
         const rendered = defaultCodeInline(tokens, idx, options, env, self)
         return rendered.replace(/^<code\b/, '<code v-pre')
+      }
+
+      // 2. 将相对链接中的 README.md 自动归一化为 index.md（及兜底替换 README.html -> index.html），
+      // 解决 VitePress rewrites 下编译产物生成 index.html 而正文链接指向 README.html 导致线上 404 的问题
+      const defaultLinkOpen =
+        md.renderer.rules.link_open ||
+        ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options))
+      md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
+        const token = tokens[idx]
+        const href = token.attrGet('href')
+        if (href && !/^(?:https?:|mailto:|#)/i.test(href)) {
+          const normalized = href.replace(/(^|\/)README\.md([#?].*)?$/, '$1index.md$2')
+          if (normalized !== href) {
+            token.attrSet('href', normalized)
+          }
+        }
+        const rendered = defaultLinkOpen(tokens, idx, options, env, self)
+        return rendered.replace(/(href="[^"]*?\/)README\.html([#?"])/g, '$1index.html$2')
       }
     }
   },

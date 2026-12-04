@@ -17,6 +17,6 @@
 ## 最佳实践索引
 
 <!-- KB-AUTO-INDEX:START -->
-- [BP-001：ACI（Agent-Computer Interface）工具返回值与报错信息的信噪比设计准则](./BP-001-aci-tool-output-snr.md)（`实战反复验证` · ACI 工具设计 / Context 工程 · 2026-12-05）
-- [BP-002：GitHub Actions 供应链与自动化流水线安全基线准则](./BP-002-github-actions-supply-chain-hardening.md)（`实战反复验证` · 工程化设计 / CI/CD 供应链安全 · 2026-12-05）
+- [BP-001：ACI（Agent-Computer Interface）工具返回值与报错信息的信噪比设计准则](./BP-001-aci-tool-output-snr.md)（`实战反复验证` · ACI 工具设计 / Context 工程 · 2026-12-05 · 关联 [J-001](../../01-journeys/J-001-long-horizon-context-snr.md) / [PIT-001](../../02-field-notes/pitfalls/PIT-001-raw-tool-output-bloats-context.md) / [ADR-001](../04-decisions/ADR-001-tiered-tool-output-and-state-anchor.md) / [ADR-002](../04-decisions/ADR-002-cross-project-kb-engine-and-gated-sync.md)）
+- [BP-002：GitHub Actions 供应链与自动化流水线安全基线准则](./BP-002-github-actions-supply-chain-hardening.md)（`实战反复验证` · 工程化设计 / CI/CD 供应链安全 · 2026-12-05 · 关联 [ADR-002](../04-decisions/ADR-002-cross-project-kb-engine-and-gated-sync.md) / [PIT-002](../../02-field-notes/pitfalls/PIT-002-vitepress-inline-code-vue-mustache-collision.md)）
 <!-- KB-AUTO-INDEX:END -->
