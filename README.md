@@ -52,9 +52,35 @@
 4. **架构与工程决策**：[ADR-001：采用「工作记忆摘要锚点 + 大体积工具输出落盘引用」双层上下文策略](./03-knowledge-base/04-decisions/ADR-001-tiered-tool-output-and-state-anchor.md)
 5. **沉淀最佳实践**：[BP-001：ACI（Agent-Computer Interface）工具返回值与报错信息的信噪比设计准则](./03-knowledge-base/05-best-practices/BP-001-aci-tool-output-snr.md)
 
+此外还沉淀了围绕本仓库自身工程化的真实决策与安全基线：
+- [BP-002：GitHub Actions 供应链与自动化流水线安全基线准则](./03-knowledge-base/05-best-practices/BP-002-github-actions-supply-chain-hardening.md)
+- [ADR-002：采用「零依赖 CLI 引擎 + 四重安全脱敏门禁 + 预览后推送」支撑跨项目经验沉淀](./03-knowledge-base/04-decisions/ADR-002-cross-project-kb-engine-and-gated-sync.md)
+
 ---
 
-## 四、Git 认知版本化约定
+## 四、跨项目随时沉淀：全局 Skill (`agent-kb`) 与安全门禁引擎
+
+本仓库内置了零外部依赖引擎 `scripts/kb.py` 与全局 Skill `skills/agent-kb/`，支持你在**任何其他项目开发过程中**直接对 AI 说：
+- *“把这个坑脱敏记到我的 Agent 知识库里”*
+- *“先查一下我的 Agent 知识库里有没有关于 Tool 重试的决策或坑”*
+- *“帮我用慢思考推演一下这个需求并沉淀入库”*
+
+### 首次在新机器挂载全局 Skill 与本地 Git 安全钩子
+```bash
+python3 scripts/kb.py install-skill
+python3 scripts/kb.py install-hooks
+```
+
+### 四重确定性门禁（`python3 scripts/kb.py verify`）
+每次入库、本地 `git commit`（`pre-commit`）与 GitHub Actions 构建前都会自动强制执行：
+1. **GitHub Actions 供应链安全审计**：强制所有外部 Action 锁定完整 40 位 Commit SHA、顶层 `permissions: {}` 最小权限、`persist-credentials: false`、`npm ci --ignore-scripts` 与防脚本注入；
+2. **公开仓库防泄密扫描**：自动拦截 API Key/Token、私钥、内网 IP 与本机用户名绝对路径，防止从私有项目误带敏感信息上公网；
+3. **慢思考结构与元数据契约校验**：校验 Frontmatter 唯一编号、双向关联引用与必填思考维度（拒绝无根因抽象的纯报错流水账）；
+4. **全仓死链与 VitePress 编译语法检查**。
+
+---
+
+## 五、Git 认知版本化约定
 
 把每一次 Git Commit 当作一次**认知快照**。**核心铁律：当旧决策被后续实践证伪时，将原文档状态改为 `Superseded（已演进替代）` 并注明当时忽略了什么前提，绝不抹除历史思考过程。**
 
@@ -70,7 +96,7 @@
 
 ---
 
-## 五、像网站一样访问（本地预览 & GitHub Pages 自动上线）
+## 六、像网站一样访问（本地预览 & GitHub Pages 自动上线）
 
 本仓库已内置 **VitePress 静态文档站 + 目录自动生成侧边栏 + 本地全文搜索 + GitHub Pages 自动部署工作流**。平时只需专注写纯 Markdown 并 `git push`，无需手动维护导航配置。
 

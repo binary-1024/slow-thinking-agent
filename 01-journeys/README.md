@@ -17,6 +17,8 @@
 
 ## 全案索引
 
-| 编号 | 推演主题 | 当前状态 | 关联沉淀 |
-| :--- | :--- | :--- | :--- |
-| [J-001](./J-001-long-horizon-context-snr.md) | 长周期工具调用 Agent 的上下文抗稀释推演 | ✅ 已验证沉淀 | [PIT-001](../02-field-notes/pitfalls/PIT-001-raw-tool-output-bloats-context.md) · [ADR-001](../03-knowledge-base/04-decisions/ADR-001-tiered-tool-output-and-state-anchor.md) · [BP-001](../03-knowledge-base/05-best-practices/BP-001-aci-tool-output-snr.md) |
+<!-- KB-AUTO-INDEX:START -->
+| 编号 | 主题 | 状态 | 日期 | 关联条目 |
+| :--- | :--- | :--- | :--- | :--- |
+| [J-001](./J-001-long-horizon-context-snr.md) | 长周期工具调用 Agent 的上下文抗稀释推演 | `已沉淀` | 2026-12-05 | [SPARK-001](../00-inbox/SPARK-001-context-rot-in-long-loops.md) · [PIT-001](../02-field-notes/pitfalls/PIT-001-raw-tool-output-bloats-context.md) · [ADR-001](../03-knowledge-base/04-decisions/ADR-001-tiered-tool-output-and-state-anchor.md) · [BP-001](../03-knowledge-base/05-best-practices/BP-001-aci-tool-output-snr.md) |
+<!-- KB-AUTO-INDEX:END -->

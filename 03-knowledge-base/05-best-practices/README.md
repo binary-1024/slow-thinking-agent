@@ -16,4 +16,7 @@
 
 ## 最佳实践索引
 
-- [BP-001：ACI（Agent-Computer Interface）工具返回值与报错信息的信噪比设计准则](./BP-001-aci-tool-output-snr.md)
+<!-- KB-AUTO-INDEX:START -->
+- [BP-001：ACI（Agent-Computer Interface）工具返回值与报错信息的信噪比设计准则](./BP-001-aci-tool-output-snr.md)（`实战反复验证` · ACI 工具设计 / Context 工程 · 2026-12-05）
+- [BP-002：GitHub Actions 供应链与自动化流水线安全基线准则](./BP-002-github-actions-supply-chain-hardening.md)（`实战反复验证` · 工程化设计 / CI/CD 供应链安全 · 2026-12-05）
+<!-- KB-AUTO-INDEX:END -->

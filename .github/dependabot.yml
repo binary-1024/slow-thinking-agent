@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # 自动为完整 40 位 Commit SHA 锁定的 GitHub Actions 发起安全更新 PR（保持 SHA 格式并同步更新版本注释）
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  # 自动监控 VitePress 及其传递依赖的安全漏洞更新
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5

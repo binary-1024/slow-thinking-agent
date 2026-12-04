@@ -15,18 +15,22 @@
   - `04-decisions/`（`ADR-xxx-*.md` 架构与工程决策记录）
   - `05-best-practices/`（`BP-xxx-*.md` 经实战验证的最佳实践与反模式）
 - `templates/` — 慢思考写作脚手架模板
-- `.vitepress/` & `.github/workflows/deploy-pages.yml` — 静态网站自动导航配置与 GitHub Pages 部署流水线
+- `scripts/kb.py` & `tests/test_kb.py` — 零外部依赖知识库 CLI 引擎（检索、原子入库、自动索引与四层安全脱敏门禁）及单元测试
+- `skills/agent-kb/` — 跨项目全局捕获与查询 Skill（通过 `kb.py install-skill` 挂载至本机全局）
+- `.vitepress/` & `.github/workflows/` — 静态网站自动导航配置、40 位 SHA 锁定的 CI 验证与 GitHub Pages 部署流水线
 
 ## 2. Environment & Fast Verification Commands
 
-- **Path Warning**: 工作区路径包含空格与中文字符（`/Users/mbpr-m4/WorkSpace/慢慢思考agent 开发与设计`），所有 Shell 命令引用路径时必须加双引号 `"`。
+- **Path Warning**: 工作区路径包含空格与中文字符（`~/WorkSpace/慢慢思考agent 开发与设计`），所有 Shell 命令引用路径时必须加双引号 `"`。
 - **Non-login Subshell PATH**:
   ```bash
   export PATH="/opt/homebrew/bin:$HOME/.local/bin:$PATH"
   ```
+- **Unit Tests**: `python3 -m unittest discover -s tests -v`
+- **Four-Layer Security & Integrity Gate**: `python3 scripts/kb.py verify`
+- **Search / Ingest / Reindex**: `python3 scripts/kb.py search "<kw>"` · `python3 scripts/kb.py reindex`
 - **Local Website Dev Server**: `npm run docs:dev`
 - **Static Site Build & Link Check**: `npm run docs:build`
-- **Preview Built Site**: `npm run docs:preview`
 
 ## 3. Domain & Authoring Conventions
 

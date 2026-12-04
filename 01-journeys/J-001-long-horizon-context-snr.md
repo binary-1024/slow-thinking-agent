@@ -1,3 +1,14 @@
+---
+id: "J-001"
+type: "JOURNEY"
+title: "长周期工具调用 Agent 的上下文抗稀释推演"
+date: "2026-12-05"
+status: "已沉淀"
+domains: ["Context 工程", "ACI 工具设计"]
+tags: ["context-snr", "tool-output", "subagent-isolation"]
+related: ["SPARK-001", "PIT-001", "ADR-001", "BP-001"]
+---
+
 # J-001：长周期工具调用 Agent 的上下文抗稀释推演
 
 > **示范说明**：本篇为内置的端到端推演示例，展示如何从一句日常疑问出发，一步步推演到架构决策与最佳实践。

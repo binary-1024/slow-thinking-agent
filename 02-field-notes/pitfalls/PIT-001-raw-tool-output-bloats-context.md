@@ -1,3 +1,14 @@
+---
+id: "PIT-001"
+type: "PITFALL"
+title: "全量保留原始 Tool JSON 输出导致注意力塌缩与幻觉重试"
+date: "2026-12-05"
+status: "Verified"
+domains: ["ACI 工具设计", "Context 工程"]
+tags: ["raw-json", "context-bloat", "lost-in-the-middle"]
+related: ["J-001", "ADR-001", "BP-001"]
+---
+
 # PIT-001：全量保留原始 Tool JSON 输出导致注意力塌缩与幻觉重试
 
 - **日期**：2026-12-05

@@ -20,7 +20,9 @@ yarn-error.log*
 .obsidian/workspace-mobile.json
 .obsidian/cache
 
-# Environment & Temporary Files
+# Environment, Python Bytecode & Temporary Files
+__pycache__/
+*.py[cod]
 .env
 .env.*
 *.tmp

@@ -7,4 +7,6 @@
 
 ## 经验索引
 
-- *（待新增首条 `WIN-001`，当你发现某个改动让 Agent 准确率或体验明显跃升时记在这里）*
+<!-- KB-AUTO-INDEX:START -->
+- *（暂无 `WIN-xxx` 条目，可通过全局 `agent-kb` Skill 或 `scripts/kb.py ingest` 自动入库）*
+<!-- KB-AUTO-INDEX:END -->

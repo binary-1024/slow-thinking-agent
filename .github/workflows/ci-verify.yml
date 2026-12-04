@@ -1,0 +1,42 @@
+name: Verify Security & Knowledge Base Integrity
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# 默认零权限原则
+permissions: {}
+
+concurrency:
+  group: ci-verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository without persisting credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run unit tests and four-layer security/integrity verifier
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 scripts/kb.py verify
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Verify deterministic build with scripts disabled
+        run: |
+          npm ci --ignore-scripts
+          npm run docs:build

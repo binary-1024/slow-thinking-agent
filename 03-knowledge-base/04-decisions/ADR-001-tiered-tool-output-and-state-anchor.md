@@ -1,3 +1,14 @@
+---
+id: "ADR-001"
+type: "ADR"
+title: "采用「工作记忆摘要锚点 + 大体积工具输出落盘引用」双层上下文策略"
+date: "2026-12-05"
+status: "Accepted"
+domains: ["Context 工程", "认知架构"]
+tags: ["tiered-context", "state-anchor", "pointer-output"]
+related: ["J-001", "PIT-001", "BP-001"]
+---
+
 # ADR-001：采用「工作记忆摘要锚点 + 大体积工具输出落盘引用」双层上下文策略
 
 - **日期**：2026-12-05

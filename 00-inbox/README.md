@@ -18,4 +18,6 @@
 
 ## 闪念列表
 
-- [SPARK-001：为什么 Agent 调了十几次工具后开始胡言乱语、忘记最初目标？](./SPARK-001-context-rot-in-long-loops.md)（状态：已升级至 [J-001](../01-journeys/J-001-long-horizon-context-snr.md)）
+<!-- KB-AUTO-INDEX:START -->
+- [SPARK-001：为什么 Agent 调了十几次工具后开始胡言乱语、忘记最初目标？](./SPARK-001-context-rot-in-long-loops.md)（`Promoted to J-001` · Context 工程 · 2026-12-05）
+<!-- KB-AUTO-INDEX:END -->

@@ -15,4 +15,8 @@
 
 ## 已沉淀专题
 
-- 关联最佳实践：[BP-001：ACI 工具返回值与报错信息的信噪比设计准则](../05-best-practices/BP-001-aci-tool-output-snr.md)
+<!-- KB-AUTO-INDEX:START -->
+- *（暂无 `ENG-xxx` 条目，可通过全局 `agent-kb` Skill 或 `scripts/kb.py ingest` 自动入库）*
+<!-- KB-AUTO-INDEX:END -->
+
+- 跨域延伸阅读：[BP-001：ACI 工具返回值与报错信息的信噪比设计准则](../05-best-practices/BP-001-aci-tool-output-snr.md)

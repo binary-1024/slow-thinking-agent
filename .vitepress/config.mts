@@ -4,7 +4,18 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig, type DefaultTheme } from 'vitepress'
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const IGNORED_DIRS = new Set(['.git', '.github', '.vitepress', 'node_modules', '.obsidian', '.vscode', '.idea'])
+const IGNORED_DIRS = new Set([
+  '.git',
+  '.github',
+  '.vitepress',
+  'node_modules',
+  '.obsidian',
+  '.vscode',
+  '.idea',
+  'skills',
+  'scripts',
+  'tests'
+])
 
 /**
  * 递归扫描仓库内所有 README.md，生成精确的 VitePress 路由重写映射，
@@ -86,8 +97,20 @@ export default defineConfig({
   description: '从一个念头到架构与工程落地的决策推演与经验知识库',
   base,
   lastUpdated: true,
-  srcExclude: ['AGENTS.md', '**/node_modules/**'],
+  srcExclude: ['AGENTS.md', 'skills/**', 'scripts/**', 'tests/**', '**/node_modules/**'],
   rewrites: collectReadmeRewrites(),
+
+  markdown: {
+    config(md) {
+      // 通用防撞机制：为所有行内代码 `...` 注入 v-pre，防止 Prompt 模板 `{{var}}` 或
+      // GitHub Actions 表达式 `${{ ... }}` 被 Vue 编译器误解析为动态 JS 插值而导致构建崩溃。
+      const defaultCodeInline = md.renderer.rules.code_inline!
+      md.renderer.rules.code_inline = (tokens, idx, options, env, self) => {
+        const rendered = defaultCodeInline(tokens, idx, options, env, self)
+        return rendered.replace(/^<code\b/, '<code v-pre')
+      }
+    }
+  },
 
   themeConfig: {
     nav: [

@@ -1,3 +1,14 @@
+---
+id: "BP-001"
+type: "BP"
+title: "ACI（Agent-Computer Interface）工具返回值与报错信息的信噪比设计准则"
+date: "2026-12-05"
+status: "实战反复验证"
+domains: ["ACI 工具设计", "Context 工程"]
+tags: ["aci", "tool-output-snr", "self-healing-errors"]
+related: ["J-001", "PIT-001", "ADR-001"]
+---
+
 # BP-001：ACI（Agent-Computer Interface）工具返回值与报错信息的信噪比设计准则
 
 - **所属领域**：`ACI 工具设计` · `Context 工程`

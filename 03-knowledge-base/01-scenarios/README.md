@@ -16,4 +16,6 @@
 
 ## 已沉淀专题
 
-- *（待从 `01-journeys` 提炼具体业务场景图谱，如：代码研发类 Agent、数据分析类 Agent、长程自动化助理等）*
+<!-- KB-AUTO-INDEX:START -->
+- *（暂无 `SCEN-xxx` 条目，可通过全局 `agent-kb` Skill 或 `scripts/kb.py ingest` 自动入库）*
+<!-- KB-AUTO-INDEX:END -->

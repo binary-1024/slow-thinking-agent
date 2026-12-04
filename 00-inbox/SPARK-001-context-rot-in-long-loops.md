@@ -1,3 +1,14 @@
+---
+id: "SPARK-001"
+type: "SPARK"
+title: "为什么 Agent 调了十几次工具后开始胡言乱语、忘记最初目标？"
+date: "2026-12-05"
+status: "Promoted to J-001"
+domains: ["Context 工程"]
+tags: ["context-rot", "attention-dilution", "long-horizon"]
+related: ["J-001"]
+---
+
 # SPARK-001：为什么 Agent 调了十几次工具后开始胡言乱语、忘记最初目标？
 
 - **记录时间**：2026-12-05

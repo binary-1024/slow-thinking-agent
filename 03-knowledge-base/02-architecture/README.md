@@ -15,4 +15,6 @@
 
 ## 已沉淀专题
 
-- *（待随着推演深入逐步充实架构模式卡片）*
+<!-- KB-AUTO-INDEX:START -->
+- *（暂无 `ARCH-xxx` 条目，可通过全局 `agent-kb` Skill 或 `scripts/kb.py ingest` 自动入库）*
+<!-- KB-AUTO-INDEX:END -->

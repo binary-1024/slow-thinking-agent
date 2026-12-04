@@ -7,4 +7,6 @@
 
 ## 发现索引
 
-- *（待新增首条 `DISC-001`，例如某模型在特定工具并发或推理预算下的新特性）*
+<!-- KB-AUTO-INDEX:START -->
+- *（暂无 `DISC-xxx` 条目，可通过全局 `agent-kb` Skill 或 `scripts/kb.py ingest` 自动入库）*
+<!-- KB-AUTO-INDEX:END -->
