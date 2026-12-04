@@ -1,0 +1,26 @@
+# macOS & OS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Node & VitePress Static Site Build
+node_modules/
+.vitepress/dist/
+.vitepress/cache/
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# Editor & Obsidian Local Workspace State
+.vscode/
+.idea/
+*.swp
+*.swo
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# Environment & Temporary Files
+.env
+.env.*
+*.tmp
