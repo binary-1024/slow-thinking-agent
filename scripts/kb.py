@@ -1095,8 +1095,18 @@ def check_markdown_and_links(root: pathlib.Path, check_dist: bool = False) -> li
                 "[.vitepress/dist] Build output missing for `--check-dist`; run `npm run docs:build` first."
             )
         else:
+            repo_name = os.environ.get("GITHUB_REPOSITORY", "").split("/")[-1]
+            is_user_site = repo_name.endswith(".github.io")
+            site_base = os.environ.get("VITEPRESS_BASE") or (
+                f"/{urllib.parse.quote(repo_name)}/"
+                if os.environ.get("GITHUB_ACTIONS") and repo_name and not is_user_site
+                else "/"
+            )
+            if not site_base.endswith("/"):
+                site_base += "/"
+
             for html_file in sorted(dist_dir.rglob("*.html")):
-                rel_html = html_file.relative_to(root).as_posix()
+                rel_html = html_file.relative_to(resolved_root).as_posix()
                 html_text = html_file.read_text(encoding="utf-8")
                 for hm in HTML_HREF_RE.finditer(html_text):
                     href = hm.group(1).split("#", 1)[0].split("?", 1)[0].strip()
@@ -1106,7 +1116,14 @@ def check_markdown_and_links(root: pathlib.Path, check_dist: bool = False) -> li
                         continue
                     unq = urllib.parse.unquote(href)
                     if unq.startswith("/"):
-                        cand = (dist_dir / unq.lstrip("/")).resolve()
+                        decoded_base = urllib.parse.unquote(site_base)
+                        if decoded_base != "/" and unq.startswith(decoded_base):
+                            rel_from_dist = unq[len(decoded_base) :]
+                        elif decoded_base != "/" and unq + "/" == decoded_base:
+                            rel_from_dist = ""
+                        else:
+                            rel_from_dist = unq.lstrip("/")
+                        cand = (dist_dir / rel_from_dist).resolve()
                     else:
                         cand = (html_file.parent / unq).resolve()
                     if cand.is_dir():

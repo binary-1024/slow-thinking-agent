@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -440,6 +441,31 @@ jobs:
             kb.reindex_repo(root)
             ok_tmpl, errs_tmpl = kb.verify_repo(root)
             self.assertTrue(ok_tmpl, errs_tmpl)
+
+            # Verify --check-dist handles GitHub Pages project subpath `/slow-thinking-agent/`
+            dist = root / ".vitepress" / "dist"
+            (dist / "assets").mkdir(parents=True)
+            (dist / "assets" / "app.css").write_text("body{}", encoding="utf-8")
+            (dist / "index.html").write_text(
+                '<a href="/slow-thinking-agent/">Home</a><link href="/slow-thinking-agent/assets/app.css">',
+                encoding="utf-8",
+            )
+            old_ga = os.environ.get("GITHUB_ACTIONS")
+            old_repo = os.environ.get("GITHUB_REPOSITORY")
+            try:
+                os.environ["GITHUB_ACTIONS"] = "true"
+                os.environ["GITHUB_REPOSITORY"] = "binary-1024/slow-thinking-agent"
+                ok_dist, errs_dist = kb.verify_repo(root, check_dist=True)
+                self.assertTrue(ok_dist, errs_dist)
+            finally:
+                if old_ga is None:
+                    os.environ.pop("GITHUB_ACTIONS", None)
+                else:
+                    os.environ["GITHUB_ACTIONS"] = old_ga
+                if old_repo is None:
+                    os.environ.pop("GITHUB_REPOSITORY", None)
+                else:
+                    os.environ["GITHUB_REPOSITORY"] = old_repo
 
 
 if __name__ == "__main__":
