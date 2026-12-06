@@ -8,5 +8,5 @@
 ## 经验索引
 
 <!-- KB-AUTO-INDEX:START -->
-- *（暂无 `WIN-xxx` 条目，可通过全局 `agent-kb` Skill 或 `scripts/kb.py ingest` 自动入库）*
+- [WIN-001：「确定性拓扑热点测绘 + 结对反事实精读」在 13 万行高覆盖仓库中精准捕获跨请求与恢复状态机 P0 缺陷](./WIN-001-cartographer-plus-paired-audit-uncovers-stateful-bugs.md)（`Verified` · Context 工程 / 编排与控制流 / 评测与基准 · 2026-12-06 · 关联 [PIT-003](../pitfalls/PIT-003-portable-skill-host-leak-and-monorepo-calibration.md) / [ADR-002](../../03-knowledge-base/04-decisions/ADR-002-cross-project-kb-engine-and-gated-sync.md)）
 <!-- KB-AUTO-INDEX:END -->

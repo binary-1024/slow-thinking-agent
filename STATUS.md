@@ -15,11 +15,12 @@
 ## 2. 知识库实时全景与最近沉淀（由 `kb.py reindex` 自动维护）
 
 <!-- KB-AUTO-INDEX:START -->
-- **当前沉淀总量**：共 **9** 篇（💡 闪念 `1` · 🧭 推演 `1` · ✅ 好经验 `0` · 🪤 踩坑 `3` · 🔭 新发现 `0` · 🎯 场景 `0` · 🏗️ 架构 `0` · ⚙️ 工程 `0` · ⚖️ 决策 `2` · 🏆 最佳实践 `2`）
+- **当前沉淀总量**：共 **10** 篇（💡 闪念 `1` · 🧭 推演 `1` · ✅ 好经验 `1` · 🪤 踩坑 `3` · 🔭 新发现 `0` · 🎯 场景 `0` · 🏗️ 架构 `0` · ⚙️ 工程 `0` · ⚖️ 决策 `2` · 🏆 最佳实践 `2`）
 
 | 编号 | 类型 | 标题 | 状态 | 更新日期 |
 | :--- | :--- | :--- | :--- | :--- |
 | [PIT-003](./02-field-notes/pitfalls/PIT-003-portable-skill-host-leak-and-monorepo-calibration.md) | `PITFALL` | 跨宿主便携 Skill 落地大型仓库时的「家目录沙盒越界崩溃 + 归档与机器契约雪崩误报」陷阱 | `Verified` | 2026-12-06 |
+| [WIN-001](./02-field-notes/wins/WIN-001-cartographer-plus-paired-audit-uncovers-stateful-bugs.md) | `WIN` | 「确定性拓扑热点测绘 + 结对反事实精读」在 13 万行高覆盖仓库中精准捕获跨请求与恢复状态机 P0 缺陷 | `Verified` | 2026-12-06 |
 | [PIT-002](./02-field-notes/pitfalls/PIT-002-vitepress-inline-code-vue-mustache-collision.md) | `PITFALL` | VitePress 将行内代码中的双花括号模板误解析为 Vue 表达式导致构建崩溃 | `Verified` | 2026-12-05 |
 | [BP-002](./03-knowledge-base/05-best-practices/BP-002-github-actions-supply-chain-hardening.md) | `BP` | GitHub Actions 供应链与自动化流水线安全基线准则 | `实战反复验证` | 2026-12-05 |
 | [ADR-002](./03-knowledge-base/04-decisions/ADR-002-cross-project-kb-engine-and-gated-sync.md) | `ADR` | 采用「零依赖 CLI 引擎 + 四重安全脱敏门禁 + 预览后推送」支撑跨项目经验沉淀 | `Accepted` | 2026-12-05 |
