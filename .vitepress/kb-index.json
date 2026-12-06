@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "total_entries": 8,
+  "total_entries": 9,
   "entries": [
     {
       "id": "ADR-001",
@@ -54,7 +54,8 @@
       ],
       "backlinks": [
         "BP-002",
-        "PIT-002"
+        "PIT-002",
+        "PIT-003"
       ],
       "superseded_by": "",
       "path": "03-knowledge-base/04-decisions/ADR-002-cross-project-kb-engine-and-gated-sync.md"
@@ -199,6 +200,31 @@
       ],
       "superseded_by": "",
       "path": "02-field-notes/pitfalls/PIT-002-vitepress-inline-code-vue-mustache-collision.md"
+    },
+    {
+      "id": "PIT-003",
+      "type": "PITFALL",
+      "title": "跨宿主便携 Skill 落地大型仓库时的「家目录沙盒越界崩溃 + 归档与机器契约雪崩误报」陷阱",
+      "date": "2026-12-06",
+      "status": "Verified",
+      "domains": [
+        "ACI 工具设计",
+        "工程化与可观测性",
+        "评测与基准"
+      ],
+      "tags": [
+        "agent-skills",
+        "sandbox-eperm",
+        "cross-agent-portability",
+        "static-scanner-calibration",
+        "mr-review"
+      ],
+      "related": [
+        "ADR-002"
+      ],
+      "backlinks": [],
+      "superseded_by": "",
+      "path": "02-field-notes/pitfalls/PIT-003-portable-skill-host-leak-and-monorepo-calibration.md"
     },
     {
       "id": "SPARK-001",
