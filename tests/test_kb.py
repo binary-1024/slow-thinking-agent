@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from unittest import mock
 import unittest
 
 SCRIPT_PATH = pathlib.Path(__file__).resolve().parent.parent / "scripts" / "kb.py"
@@ -51,6 +52,15 @@ jobs:
 
 
 class TestKnowledgeBaseEngine(unittest.TestCase):
+    def setUp(self) -> None:
+        self._orig_disable_tel = os.environ.get("AGENT_KB_DISABLE_TELEMETRY")
+        os.environ["AGENT_KB_DISABLE_TELEMETRY"] = "1"
+
+    def tearDown(self) -> None:
+        if self._orig_disable_tel is None:
+            os.environ.pop("AGENT_KB_DISABLE_TELEMETRY", None)
+        else:
+            os.environ["AGENT_KB_DISABLE_TELEMETRY"] = self._orig_disable_tel
     def test_workflow_security_gate_accepts_hardened_and_rejects_weak(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
@@ -466,6 +476,47 @@ jobs:
                     os.environ.pop("GITHUB_REPOSITORY", None)
                 else:
                     os.environ["GITHUB_REPOSITORY"] = old_repo
+
+    def test_external_drive_mount_guard_fallback_flush_and_snapshot(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp) / "repo"
+            ext_sim = pathlib.Path(tmp) / "ds_harness_sim"
+            root.mkdir()
+            (root / ".git").mkdir()
+            _init_temp_kb(root)
+            (root / "README.md").write_text("# KB\n", encoding="utf-8")
+
+            os.environ["AGENT_KB_DISABLE_TELEMETRY"] = "0"
+            old_ext = os.environ.get("AGENT_KB_EXTERNAL_DIR")
+            try:
+                # 1. Unmounted external drive: must NEVER mkdir /Volumes/ds_harness, buffers in .git/
+                os.environ.pop("AGENT_KB_EXTERNAL_DIR", None)
+                with mock.patch("os.path.ismount", return_value=False):
+                    kb.record_activity(root, "search", True, 12.4, "hits=3")
+                    snap_res = kb.write_external_snapshot(root)
+                    self.assertFalse(snap_res["backed_up"])
+                fallback = root / ".git" / "kb-activity.fallback.jsonl"
+                self.assertTrue(fallback.exists())
+
+                # 2. Drive re-attached: flushes fallback into external activity.jsonl & creates tar.gz backup
+                os.environ["AGENT_KB_EXTERNAL_DIR"] = str(ext_sim)
+                kb.record_activity(root, "ingest", True, 28.6, "id=PIT-001")
+                self.assertFalse(fallback.exists())
+                self.assertTrue((ext_sim / "activity.jsonl").exists())
+
+                snap_ok = kb.write_external_snapshot(root)
+                self.assertTrue(snap_ok["backed_up"])
+                self.assertTrue((ext_sim / "snapshots" / "kb-snapshot-latest.tar.gz").exists())
+
+                stats = kb.get_activity_stats(root)
+                self.assertEqual(stats["total_triggers"], 2)
+                self.assertEqual(stats["by_command"], {"search": 1, "ingest": 1})
+                self.assertIsNotNone(stats["latest_snapshot"])
+            finally:
+                if old_ext is None:
+                    os.environ.pop("AGENT_KB_EXTERNAL_DIR", None)
+                else:
+                    os.environ["AGENT_KB_EXTERNAL_DIR"] = old_ext
 
 
 if __name__ == "__main__":

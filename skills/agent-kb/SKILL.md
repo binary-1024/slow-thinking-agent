@@ -16,6 +16,7 @@ Use this skill from **any workspace** to query, add, or evolve desensitized engi
 
 - **Portable Engine CLI Path**: Derive `<KB_ROOT>` from this `SKILL.md`'s own path (`<SKILL_DIR>/../../scripts/kb.py`), or invoke via the global symlink `"$HOME/.agents/skills/agent-kb/../../scripts/kb.py"` (also linked at [kb.py](../../scripts/kb.py)).
 - **JSON Payload Schemas**: Read [payload-schemas.md](./references/payload-schemas.md) before calling `ingest` or `update`.
+- **Low-Noise Global Rule**: Installed via `kb.py install-skill` from [global-nudge-rule.md](./references/global-nudge-rule.md); trigger history & snapshots are stored safely on `/Volumes/ds_harness/agent-kb/` (inspect via `kb.py stats`).
 
 ---
 

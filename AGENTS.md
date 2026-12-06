@@ -33,6 +33,7 @@
   - `python3 scripts/kb.py ingest --input <draft.json> [--commit]`
   - `python3 scripts/kb.py update --id <ID> --status "<状态>" [--add-related <IDs>] [--commit]`
   - `python3 scripts/kb.py supersede --id <OLD_ID> --by <NEW_ID> --reason "<原因>" [--commit]`
+  - `python3 scripts/kb.py stats` · `python3 scripts/kb.py backup`
   - `python3 scripts/kb.py reindex`
 - **Deterministic Site Build & Built HTML Link Audit**: `npm run docs:build && python3 scripts/kb.py verify --check-dist`
 

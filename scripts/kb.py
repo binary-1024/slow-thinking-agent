@@ -34,11 +34,15 @@ import shutil
 import stat
 import subprocess
 import sys
+import tarfile
+import time
 import urllib.parse
 from dataclasses import dataclass
 from typing import Any
 
 DEFAULT_ROOT = pathlib.Path(__file__).resolve().parent.parent
+DEFAULT_EXTERNAL_MOUNT = pathlib.Path("/Volumes/ds_harness")
+EXTERNAL_KB_DIRNAME = "agent-kb"
 
 AUTO_INDEX_START = "<!-- KB-AUTO-INDEX:START -->"
 AUTO_INDEX_END = "<!-- KB-AUTO-INDEX:END -->"
@@ -1947,31 +1951,57 @@ def install_git_hooks(root: pathlib.Path) -> pathlib.Path:
 
 def install_global_skill(root: pathlib.Path) -> dict[str, str]:
     skill_src = (root / "skills" / "agent-kb").resolve()
+    nudge_rule_src = (skill_src / "references" / "global-nudge-rule.md").resolve()
     if not (skill_src / "SKILL.md").exists():
         raise RuntimeError(f"Skill source missing at {skill_src / 'SKILL.md'}")
+    if not nudge_rule_src.exists():
+        raise RuntimeError(f"Global nudge rule source missing at {nudge_rule_src}")
 
     home = pathlib.Path.home()
     gemini_cfg_dir = home / ".gemini" / "config"
-    gemini_cfg_dir.mkdir(parents=True, exist_ok=True)
-    skills_json_path = gemini_cfg_dir / "skills.json"
 
-    try:
-        rel_to_home = "~/" + (root / "skills").resolve().relative_to(home).as_posix()
-    except ValueError:
-        rel_to_home = str((root / "skills").resolve())
+    # 1. Install native global plugin ~/.gemini/config/plugins/agent-kb
+    #    Works across ALL drives (including /Volumes/ds_harness/* outside $HOME!)
+    plugin_dir = gemini_cfg_dir / "plugins" / "agent-kb"
+    plugin_rules_dir = plugin_dir / "rules"
+    plugin_skills_dir = plugin_dir / "skills"
+    plugin_rules_dir.mkdir(parents=True, exist_ok=True)
+    plugin_skills_dir.mkdir(parents=True, exist_ok=True)
 
-    if skills_json_path.exists():
-        cfg = json.loads(skills_json_path.read_text(encoding="utf-8"))
-    else:
-        cfg = {}
-    entries = cfg.setdefault("entries", [])
-    existing_paths = {e.get("path") for e in entries if isinstance(e, dict)}
-    if rel_to_home not in existing_paths and str((root / "skills").resolve()) not in existing_paths:
-        entries.append({"path": rel_to_home})
-        skills_json_path.write_text(
-            json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    (plugin_dir / "plugin.json").write_text(
+        json.dumps(
+            {
+                "name": "agent-kb",
+                "description": "Slow-Thinking Agent Knowledge Base Curator & Low-Noise Closeout Nudge",
+                "repository": "https://github.com/binary-1024/slow-thinking-agent",
+            },
+            ensure_ascii=False,
+            indent=2,
         )
+        + "\n",
+        encoding="utf-8",
+    )
 
+    rule_link = plugin_rules_dir / "AGENTS.md"
+    if rule_link.is_symlink() or rule_link.exists():
+        if not (rule_link.is_symlink() and rule_link.resolve() == nudge_rule_src):
+            rule_link.unlink()
+            rule_link.symlink_to(nudge_rule_src)
+    else:
+        rule_link.symlink_to(nudge_rule_src)
+
+    plugin_skill_link = plugin_skills_dir / "agent-kb"
+    if plugin_skill_link.is_symlink() or plugin_skill_link.exists():
+        if not (plugin_skill_link.is_symlink() and plugin_skill_link.resolve() == skill_src):
+            if plugin_skill_link.is_symlink():
+                plugin_skill_link.unlink()
+            else:
+                shutil.rmtree(plugin_skill_link)
+            plugin_skill_link.symlink_to(skill_src)
+    else:
+        plugin_skill_link.symlink_to(skill_src)
+
+    # 2. Maintain ~/.agents/skills/agent-kb symlink for portable CLI resolution
     agents_skills_dir = home / ".agents" / "skills"
     agents_skills_dir.mkdir(parents=True, exist_ok=True)
     symlink_path = agents_skills_dir / "agent-kb"
@@ -1990,9 +2020,228 @@ def install_global_skill(root: pathlib.Path) -> dict[str, str]:
         symlink_path.symlink_to(skill_src)
 
     return {
-        "skills_json": str(skills_json_path),
-        "registered_entry": rel_to_home,
+        "plugin_dir": str(plugin_dir),
+        "plugin_rule": str(rule_link),
+        "plugin_skill": str(plugin_skill_link),
         "symlink": str(symlink_path),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Mount-Safe External Drive (`ds_harness`) Activity Log, Snapshot & Stats
+# ---------------------------------------------------------------------------
+
+
+def resolve_external_kb_dir() -> tuple[pathlib.Path | None, str]:
+    """Return (writable_external_dir_or_None, status_reason) without ever creating ghost /Volumes mounts."""
+    override = os.environ.get("AGENT_KB_EXTERNAL_DIR", "").strip()
+    if override:
+        custom_dir = pathlib.Path(override)
+        try:
+            custom_dir.mkdir(parents=True, exist_ok=True)
+            return custom_dir, "mounted_override"
+        except OSError as exc:
+            return None, f"unavailable ({exc.__class__.__name__})"
+
+    # Strict macOS mount-point guard: NEVER mkdir under /Volumes/ds_harness unless actually mounted!
+    if not os.path.ismount(DEFAULT_EXTERNAL_MOUNT):
+        return None, "unmounted (/Volumes/ds_harness not attached)"
+
+    ext_dir = DEFAULT_EXTERNAL_MOUNT / EXTERNAL_KB_DIRNAME
+    try:
+        ext_dir.mkdir(parents=True, exist_ok=True)
+        return ext_dir, "mounted (/Volumes/ds_harness/agent-kb)"
+    except OSError as exc:
+        return None, f"mounted_but_restricted ({exc.__class__.__name__})"
+
+
+def _fallback_log_path(root: pathlib.Path) -> pathlib.Path:
+    git_dir = root / ".git"
+    if git_dir.is_dir():
+        return git_dir / "kb-activity.fallback.jsonl"
+    return root / ".vitepress" / "cache" / "kb-activity.fallback.jsonl"
+
+
+def _flush_fallback_to_external(fallback: pathlib.Path, ext_log: pathlib.Path) -> int:
+    if not fallback.exists():
+        return 0
+    try:
+        pending = fallback.read_text(encoding="utf-8")
+        if pending.strip():
+            with ext_log.open("a", encoding="utf-8") as fh:
+                fh.write(pending if pending.endswith("\n") else pending + "\n")
+        fallback.unlink()
+        return len([ln for ln in pending.splitlines() if ln.strip()])
+    except OSError:
+        return 0
+
+
+def record_activity(
+    root: pathlib.Path,
+    cmd: str,
+    ok: bool,
+    duration_ms: float,
+    detail: str = "",
+) -> None:
+    """Non-blocking, fail-open telemetry (~0.2ms append). Never raises or interrupts caller."""
+    if os.environ.get("AGENT_KB_DISABLE_TELEMETRY") == "1":
+        return
+    try:
+        try:
+            caller_ws = pathlib.Path.cwd().name or "root"
+        except OSError:
+            caller_ws = "unknown"
+
+        safe_detail = detail[:120]
+        if scan_text_for_leaks(safe_detail, "activity"):
+            safe_detail = "[redacted]"
+
+        event = {
+            "ts": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+            "cmd": cmd,
+            "status": "ok" if ok else "error",
+            "workspace": caller_ws,
+            "detail": safe_detail,
+            "duration_ms": round(duration_ms, 1),
+        }
+        line = json.dumps(event, ensure_ascii=False) + "\n"
+
+        ext_dir, _ = resolve_external_kb_dir()
+        fallback = _fallback_log_path(root)
+        if ext_dir is not None:
+            ext_log = ext_dir / "activity.jsonl"
+            _flush_fallback_to_external(fallback, ext_log)
+            with ext_log.open("a", encoding="utf-8") as fh:
+                fh.write(line)
+            return
+
+        fallback.parent.mkdir(parents=True, exist_ok=True)
+        with fallback.open("a", encoding="utf-8") as fh:
+            fh.write(line)
+    except Exception:
+        # Telemetry must NEVER impact any user workflow
+        pass
+
+
+def write_external_snapshot(root: pathlib.Path, max_keep: int = 10) -> dict[str, Any]:
+    """Write lightweight (<100KB, <15ms) tar.gz snapshot of KB Markdown & scripts to ds_harness."""
+    ext_dir, status = resolve_external_kb_dir()
+    if ext_dir is None:
+        return {"backed_up": False, "reason": status}
+
+    snap_dir = ext_dir / "snapshots"
+    snap_dir.mkdir(parents=True, exist_ok=True)
+    today_str = dt.date.today().isoformat()
+    dated_snap = snap_dir / f"kb-snapshot-{today_str}.tar.gz"
+    latest_snap = snap_dir / "kb-snapshot-latest.tar.gz"
+    tmp_snap = snap_dir / f".kb-snapshot-{os.getpid()}.tmp.tar.gz"
+
+    include_roots = (
+        "README.md",
+        "STATUS.md",
+        "AGENTS.md",
+        "package.json",
+        "00-inbox",
+        "01-journeys",
+        "02-field-notes",
+        "03-knowledge-base",
+        "templates",
+        "skills",
+        "scripts",
+        "tests",
+        ".vitepress/config.mts",
+        ".vitepress/kb-index.json",
+    )
+    with tarfile.open(tmp_snap, "w:gz") as tf:
+        for rel_item in include_roots:
+            abs_item = root / rel_item
+            if not abs_item.exists():
+                continue
+            tf.add(
+                abs_item,
+                arcname=rel_item,
+                filter=lambda ti: None if "__pycache__" in ti.name or ti.name.endswith(".pyc") else ti,
+            )
+
+    tmp_snap.replace(dated_snap)
+    shutil.copy2(dated_snap, latest_snap)
+
+    # Prune old daily snapshots beyond max_keep
+    dated_files = sorted(snap_dir.glob("kb-snapshot-????-??-??.tar.gz"))
+    for stale in dated_files[:-max_keep]:
+        stale.unlink(missing_ok=True)
+
+    return {
+        "backed_up": True,
+        "snapshot": str(dated_snap),
+        "latest": str(latest_snap),
+        "size_bytes": dated_snap.stat().st_size,
+    }
+
+
+def get_activity_stats(root: pathlib.Path, limit: int = 15) -> dict[str, Any]:
+    ext_dir, storage_status = resolve_external_kb_dir()
+    fallback = _fallback_log_path(root)
+    flushed = 0
+    events: list[dict[str, Any]] = []
+    log_file_used = str(fallback)
+    log_size_bytes = 0
+
+    if ext_dir is not None:
+        ext_log = ext_dir / "activity.jsonl"
+        flushed = _flush_fallback_to_external(fallback, ext_log)
+        log_file_used = str(ext_log)
+        if ext_log.exists():
+            log_size_bytes = ext_log.stat().st_size
+            for ln in ext_log.read_text(encoding="utf-8").splitlines():
+                if ln.strip():
+                    try:
+                        events.append(json.loads(ln))
+                    except json.JSONDecodeError:
+                        pass
+
+    if fallback.exists():
+        log_size_bytes += fallback.stat().st_size
+        for ln in fallback.read_text(encoding="utf-8").splitlines():
+            if ln.strip():
+                try:
+                    events.append(json.loads(ln))
+                except json.JSONDecodeError:
+                    pass
+
+    by_cmd: dict[str, int] = {}
+    by_ws: dict[str, int] = {}
+    durations: list[float] = []
+    for ev in events:
+        c = str(ev.get("cmd", "unknown"))
+        w = str(ev.get("workspace", "unknown"))
+        by_cmd[c] = by_cmd.get(c, 0) + 1
+        by_ws[w] = by_ws.get(w, 0) + 1
+        if isinstance(ev.get("duration_ms"), (int, float)):
+            durations.append(float(ev["duration_ms"]))
+
+    latest_snap_info: dict[str, Any] | None = None
+    if ext_dir is not None:
+        latest_snap = ext_dir / "snapshots" / "kb-snapshot-latest.tar.gz"
+        if latest_snap.exists():
+            st = latest_snap.stat()
+            latest_snap_info = {
+                "path": str(latest_snap),
+                "size_bytes": st.st_size,
+                "updated_at": dt.datetime.fromtimestamp(st.st_mtime).astimezone().isoformat(timespec="seconds"),
+            }
+
+    return {
+        "storage_status": storage_status,
+        "log_path": log_file_used,
+        "log_size_bytes": log_size_bytes,
+        "flushed_fallback_events": flushed,
+        "total_triggers": len(events),
+        "avg_duration_ms": round(sum(durations) / len(durations), 1) if durations else 0.0,
+        "by_command": by_cmd,
+        "by_workspace": by_ws,
+        "latest_snapshot": latest_snap_info,
+        "recent_events": events[-limit:],
     }
 
 
@@ -2046,18 +2295,27 @@ def build_parser() -> argparse.ArgumentParser:
     p_sync.add_argument("--remote", default="origin")
     p_sync.add_argument("--branch", default="main")
 
+    p_stats = sub.add_parser("stats", help="Show trigger telemetry and snapshot status on ds_harness")
+    p_stats.add_argument("--limit", type=int, default=15, help="Number of recent events to display")
+    p_stats.add_argument("--json", action="store_true", help="Output JSON")
+
+    sub.add_parser("backup", help="Write an offline tar.gz snapshot to /Volumes/ds_harness/agent-kb/snapshots")
     sub.add_parser("install-hooks", help="Install local Git pre-commit security & integrity hook")
-    sub.add_parser("install-skill", help="Register skills/agent-kb globally across all workspaces")
+    sub.add_parser("install-skill", help="Register global agent-kb plugin (skill + low-noise nudge rule)")
     return p
 
 
 def main(argv: list[str] | None = None) -> int:
+    t0 = time.perf_counter()
     args = build_parser().parse_args(argv)
     root = args.root.resolve()
+    tracked_cmds = {"search", "ingest", "update", "supersede", "sync", "backup"}
+    detail_note = ""
 
     try:
         if args.cmd == "search":
             hits = search_entries(root, args.query, args.card_type, args.limit)
+            detail_note = f"hits={len(hits)}"
             if args.json:
                 print(json.dumps(hits, ensure_ascii=False, indent=2))
             elif not hits:
@@ -2067,6 +2325,7 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"[{h['id']}] ({h['type']} | {h['status']}) {h['title']} -> {h['path']}")
                     if h["snippet"]:
                         print(f"    {h['snippet']}")
+            record_activity(root, "search", True, (time.perf_counter() - t0) * 1000, detail_note)
             return 0
 
         if args.cmd == "next-id":
@@ -2087,27 +2346,40 @@ def main(argv: list[str] | None = None) -> int:
                 commit=args.commit,
                 push=args.push,
             )
+            detail_note = f"id={result['id']} type={result['type']}"
+            if not args.dry_run:
+                try:
+                    write_external_snapshot(root)
+                except OSError:
+                    pass
+            record_activity(root, "ingest", True, (time.perf_counter() - t0) * 1000, detail_note)
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0
 
         if args.cmd == "update":
-            payload: dict[str, Any] = {}
+            payload_u: dict[str, Any] = {}
             if args.input:
-                payload = json.loads(args.input.read_text(encoding="utf-8"))
+                payload_u = json.loads(args.input.read_text(encoding="utf-8"))
             elif args.stdin:
-                payload = json.loads(sys.stdin.read())
+                payload_u = json.loads(sys.stdin.read())
             if args.status:
-                payload["status"] = args.status
+                payload_u["status"] = args.status
             if args.add_related:
                 extra = [x.strip() for x in args.add_related.split(",") if x.strip()]
-                payload["add_related"] = list(payload.get("add_related", [])) + extra
+                payload_u["add_related"] = list(payload_u.get("add_related", [])) + extra
             res = update_entry(
                 root,
                 args.card_id,
-                payload,
+                payload_u,
                 commit=args.commit,
                 push=args.push,
             )
+            detail_note = f"id={res['updated']} status={res['status']}"
+            try:
+                write_external_snapshot(root)
+            except OSError:
+                pass
+            record_activity(root, "update", True, (time.perf_counter() - t0) * 1000, detail_note)
             print(json.dumps(res, ensure_ascii=False, indent=2))
             return 0
 
@@ -2120,6 +2392,12 @@ def main(argv: list[str] | None = None) -> int:
                 commit=args.commit,
                 push=args.push,
             )
+            detail_note = f"{args.old_id}->Superseded by {args.new_id}"
+            try:
+                write_external_snapshot(root)
+            except OSError:
+                pass
+            record_activity(root, "supersede", True, (time.perf_counter() - t0) * 1000, detail_note)
             print(json.dumps(res, ensure_ascii=False, indent=2))
             return 0
 
@@ -2169,8 +2447,52 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 return 1
             subprocess.run(["git", "push", args.remote, args.branch], cwd=root, check=True)
+            try:
+                write_external_snapshot(root)
+            except OSError:
+                pass
+            record_activity(
+                root, "sync", True, (time.perf_counter() - t0) * 1000, f"{args.remote}/{args.branch}"
+            )
             print(f"[OK] Pushed verified commits to {args.remote}/{args.branch}.")
             return 0
+
+        if args.cmd == "stats":
+            st = get_activity_stats(root, limit=args.limit)
+            if args.json:
+                print(json.dumps(st, ensure_ascii=False, indent=2))
+            else:
+                print(f"=== Agent-KB Activity & External Storage ({st['storage_status']}) ===")
+                print(f"Log Path      : {st['log_path']} ({st['log_size_bytes']} bytes)")
+                if st["latest_snapshot"]:
+                    snap = st["latest_snapshot"]
+                    print(f"Latest Backup : {snap['path']} ({snap['size_bytes']} bytes @ {snap['updated_at']})")
+                else:
+                    print("Latest Backup : (none yet — run `python3 scripts/kb.py backup`)")
+                print(f"Total Triggers: {st['total_triggers']} (avg {st['avg_duration_ms']} ms/call)")
+                if st["by_command"]:
+                    print(f"By Command    : {st['by_command']}")
+                if st["by_workspace"]:
+                    print(f"By Workspace  : {st['by_workspace']}")
+                if st["recent_events"]:
+                    print("\nRecent Events:")
+                    for ev in st["recent_events"]:
+                        print(
+                            f"  - {ev.get('ts')} | {ev.get('cmd'):<9} | ws={ev.get('workspace')} | {ev.get('detail')} ({ev.get('duration_ms')} ms)"
+                        )
+            return 0
+
+        if args.cmd == "backup":
+            snap_res = write_external_snapshot(root)
+            record_activity(
+                root,
+                "backup",
+                bool(snap_res.get("backed_up")),
+                (time.perf_counter() - t0) * 1000,
+                f"backed_up={snap_res.get('backed_up')}",
+            )
+            print(json.dumps(snap_res, ensure_ascii=False, indent=2))
+            return 0 if snap_res.get("backed_up") else 1
 
         if args.cmd == "install-hooks":
             hp = install_git_hooks(root)
@@ -2183,6 +2505,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
     except Exception as exc:
+        if args.cmd in tracked_cmds:
+            record_activity(root, args.cmd, False, (time.perf_counter() - t0) * 1000, exc.__class__.__name__)
         print(f"[ERROR] {exc}", file=sys.stderr)
         return 1
 
