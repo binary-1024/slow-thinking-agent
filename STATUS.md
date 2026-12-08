@@ -15,10 +15,11 @@
 ## 2. 知识库实时全景与最近沉淀（由 `kb.py reindex` 自动维护）
 
 <!-- KB-AUTO-INDEX:START -->
-- **当前沉淀总量**：共 **10** 篇（💡 闪念 `1` · 🧭 推演 `1` · ✅ 好经验 `1` · 🪤 踩坑 `3` · 🔭 新发现 `0` · 🎯 场景 `0` · 🏗️ 架构 `0` · ⚙️ 工程 `0` · ⚖️ 决策 `2` · 🏆 最佳实践 `2`）
+- **当前沉淀总量**：共 **11** 篇（💡 闪念 `1` · 🧭 推演 `1` · ✅ 好经验 `1` · 🪤 踩坑 `3` · 🔭 新发现 `0` · 🎯 场景 `0` · 🏗️ 架构 `0` · ⚙️ 工程 `0` · ⚖️ 决策 `3` · 🏆 最佳实践 `2`）
 
 | 编号 | 类型 | 标题 | 状态 | 更新日期 |
 | :--- | :--- | :--- | :--- | :--- |
+| [ADR-003](./03-knowledge-base/04-decisions/ADR-003-asymmetric-witness-vs-universal-cutset-gate-for-negative-verdict.md) | `ADR` | 采用「零轮次组件耦合割集 + 机械支配防伪 + 完备度门控导出」消解验证类 Agent 的假阴性与未决雪崩悖论 | `Accepted` | 2026-12-09 |
 | [PIT-003](./02-field-notes/pitfalls/PIT-003-portable-skill-host-leak-and-monorepo-calibration.md) | `PITFALL` | 跨宿主便携 Skill 落地大型仓库时的「家目录沙盒越界崩溃 + 归档与机器契约雪崩误报」陷阱 | `Verified` | 2026-12-06 |
 | [WIN-001](./02-field-notes/wins/WIN-001-cartographer-plus-paired-audit-uncovers-stateful-bugs.md) | `WIN` | 「确定性拓扑热点测绘 + 结对反事实精读」在 13 万行高覆盖仓库中精准捕获跨请求与恢复状态机 P0 缺陷 | `Verified` | 2026-12-06 |
 | [PIT-002](./02-field-notes/pitfalls/PIT-002-vitepress-inline-code-vue-mustache-collision.md) | `PITFALL` | VitePress 将行内代码中的双花括号模板误解析为 Vue 表达式导致构建崩溃 | `Verified` | 2026-12-05 |

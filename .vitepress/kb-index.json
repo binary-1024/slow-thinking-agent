@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "total_entries": 10,
+  "total_entries": 11,
   "entries": [
     {
       "id": "ADR-001",
@@ -53,6 +53,7 @@
         "PIT-002"
       ],
       "backlinks": [
+        "ADR-003",
         "BP-002",
         "PIT-002",
         "PIT-003",
@@ -60,6 +61,33 @@
       ],
       "superseded_by": "",
       "path": "03-knowledge-base/04-decisions/ADR-002-cross-project-kb-engine-and-gated-sync.md"
+    },
+    {
+      "id": "ADR-003",
+      "type": "ADR",
+      "title": "采用「零轮次组件耦合割集 + 机械支配防伪 + 完备度门控导出」消解验证类 Agent 的假阴性与未决雪崩悖论",
+      "date": "2026-12-09",
+      "status": "Accepted",
+      "domains": [
+        "架构拓扑",
+        "ACI 工具设计",
+        "评测与护栏"
+      ],
+      "tags": [
+        "negative-verdict-soundness",
+        "cut-set-pruning",
+        "control-flow-dominance",
+        "proof-completeness",
+        "fail-open-cache",
+        "red-team-audit"
+      ],
+      "related": [
+        "WIN-001",
+        "ADR-002"
+      ],
+      "backlinks": [],
+      "superseded_by": "",
+      "path": "03-knowledge-base/04-decisions/ADR-003-asymmetric-witness-vs-universal-cutset-gate-for-negative-verdict.md"
     },
     {
       "id": "BP-001",
@@ -274,7 +302,9 @@
         "PIT-003",
         "ADR-002"
       ],
-      "backlinks": [],
+      "backlinks": [
+        "ADR-003"
+      ],
       "superseded_by": "",
       "path": "02-field-notes/wins/WIN-001-cartographer-plus-paired-audit-uncovers-stateful-bugs.md"
     }
