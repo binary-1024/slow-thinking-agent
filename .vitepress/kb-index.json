@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "total_entries": 11,
+  "total_entries": 12,
   "entries": [
     {
       "id": "ADR-001",
@@ -85,7 +85,9 @@
         "WIN-001",
         "ADR-002"
       ],
-      "backlinks": [],
+      "backlinks": [
+        "PIT-004"
+      ],
       "superseded_by": "",
       "path": "03-knowledge-base/04-decisions/ADR-003-asymmetric-witness-vs-universal-cutset-gate-for-negative-verdict.md"
     },
@@ -113,7 +115,8 @@
         "ADR-001",
         "ADR-002",
         "J-001",
-        "PIT-001"
+        "PIT-001",
+        "PIT-004"
       ],
       "superseded_by": "",
       "path": "03-knowledge-base/05-best-practices/BP-001-aci-tool-output-snr.md"
@@ -258,6 +261,34 @@
       "path": "02-field-notes/pitfalls/PIT-003-portable-skill-host-leak-and-monorepo-calibration.md"
     },
     {
+      "id": "PIT-004",
+      "type": "PITFALL",
+      "title": "证据锁定型 Agent 跨层演进中的「探针合成注释与去注释防伪门禁互锁 + 低熵启发式越权硬拦」陷阱",
+      "date": "2026-12-09",
+      "status": "Verified",
+      "domains": [
+        "ACI 工具设计",
+        "Agent 架构与控制流",
+        "评测与质量保障"
+      ],
+      "tags": [
+        "evidence-grounding",
+        "cross-layer-contract",
+        "two-tier-determinism",
+        "order-invariance",
+        "red-team-audit",
+        "false-negative"
+      ],
+      "related": [
+        "ADR-003",
+        "WIN-001",
+        "BP-001"
+      ],
+      "backlinks": [],
+      "superseded_by": "",
+      "path": "02-field-notes/pitfalls/PIT-004-cross-layer-dialect-antinomy-and-heuristic-hard-gate-traps.md"
+    },
+    {
       "id": "SPARK-001",
       "type": "SPARK",
       "title": "为什么 Agent 调了十几次工具后开始胡言乱语、忘记最初目标？",
@@ -303,7 +334,8 @@
         "ADR-002"
       ],
       "backlinks": [
-        "ADR-003"
+        "ADR-003",
+        "PIT-004"
       ],
       "superseded_by": "",
       "path": "02-field-notes/wins/WIN-001-cartographer-plus-paired-audit-uncovers-stateful-bugs.md"
