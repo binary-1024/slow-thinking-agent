@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "total_entries": 12,
+  "total_entries": 13,
   "entries": [
     {
       "id": "ADR-001",
@@ -255,6 +255,7 @@
         "ADR-002"
       ],
       "backlinks": [
+        "PIT-005",
         "WIN-001"
       ],
       "superseded_by": "",
@@ -284,9 +285,37 @@
         "WIN-001",
         "BP-001"
       ],
-      "backlinks": [],
+      "backlinks": [
+        "PIT-005"
+      ],
       "superseded_by": "",
       "path": "02-field-notes/pitfalls/PIT-004-cross-layer-dialect-antinomy-and-heuristic-hard-gate-traps.md"
+    },
+    {
+      "id": "PIT-005",
+      "type": "PITFALL",
+      "title": "长会话跨阶段转场漏挂载根因技能与评测报表「展示态尾差 + 极性标签后缀碰撞」陷阱",
+      "date": "2026-12-11",
+      "status": "Verified",
+      "domains": [
+        "Context 工程",
+        "评估与基准",
+        "Agent 架构"
+      ],
+      "tags": [
+        "skill-routing",
+        "phase-pivot",
+        "metric-reconciliation",
+        "polar-label-collision",
+        "telemetry-denoising"
+      ],
+      "related": [
+        "PIT-003",
+        "PIT-004"
+      ],
+      "backlinks": [],
+      "superseded_by": "",
+      "path": "02-field-notes/pitfalls/PIT-005-mid-session-skill-pivot-blindspot-and-metric-report-drift.md"
     },
     {
       "id": "SPARK-001",

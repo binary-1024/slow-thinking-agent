@@ -15,10 +15,11 @@
 ## 2. 知识库实时全景与最近沉淀（由 `kb.py reindex` 自动维护）
 
 <!-- KB-AUTO-INDEX:START -->
-- **当前沉淀总量**：共 **12** 篇（💡 闪念 `1` · 🧭 推演 `1` · ✅ 好经验 `1` · 🪤 踩坑 `4` · 🔭 新发现 `0` · 🎯 场景 `0` · 🏗️ 架构 `0` · ⚙️ 工程 `0` · ⚖️ 决策 `3` · 🏆 最佳实践 `2`）
+- **当前沉淀总量**：共 **13** 篇（💡 闪念 `1` · 🧭 推演 `1` · ✅ 好经验 `1` · 🪤 踩坑 `5` · 🔭 新发现 `0` · 🎯 场景 `0` · 🏗️ 架构 `0` · ⚙️ 工程 `0` · ⚖️ 决策 `3` · 🏆 最佳实践 `2`）
 
 | 编号 | 类型 | 标题 | 状态 | 更新日期 |
 | :--- | :--- | :--- | :--- | :--- |
+| [PIT-005](./02-field-notes/pitfalls/PIT-005-mid-session-skill-pivot-blindspot-and-metric-report-drift.md) | `PITFALL` | 长会话跨阶段转场漏挂载根因技能与评测报表「展示态尾差 + 极性标签后缀碰撞」陷阱 | `Verified` | 2026-12-11 |
 | [PIT-004](./02-field-notes/pitfalls/PIT-004-cross-layer-dialect-antinomy-and-heuristic-hard-gate-traps.md) | `PITFALL` | 证据锁定型 Agent 跨层演进中的「探针合成注释与去注释防伪门禁互锁 + 低熵启发式越权硬拦」陷阱 | `Verified` | 2026-12-09 |
 | [ADR-003](./03-knowledge-base/04-decisions/ADR-003-asymmetric-witness-vs-universal-cutset-gate-for-negative-verdict.md) | `ADR` | 采用「零轮次组件耦合割集 + 机械支配防伪 + 完备度门控导出」消解验证类 Agent 的假阴性与未决雪崩悖论 | `Accepted` | 2026-12-09 |
 | [PIT-003](./02-field-notes/pitfalls/PIT-003-portable-skill-host-leak-and-monorepo-calibration.md) | `PITFALL` | 跨宿主便携 Skill 落地大型仓库时的「家目录沙盒越界崩溃 + 归档与机器契约雪崩误报」陷阱 | `Verified` | 2026-12-06 |
@@ -30,7 +31,6 @@
 | [PIT-001](./02-field-notes/pitfalls/PIT-001-raw-tool-output-bloats-context.md) | `PITFALL` | 全量保留原始 Tool JSON 输出导致注意力塌缩与幻觉重试 | `Verified` | 2026-12-05 |
 | [J-001](./01-journeys/J-001-long-horizon-context-snr.md) | `JOURNEY` | 长周期工具调用 Agent 的上下文抗稀释推演 | `已沉淀` | 2026-12-05 |
 | [BP-001](./03-knowledge-base/05-best-practices/BP-001-aci-tool-output-snr.md) | `BP` | ACI（Agent-Computer Interface）工具返回值与报错信息的信噪比设计准则 | `实战反复验证` | 2026-12-05 |
-| [ADR-001](./03-knowledge-base/04-decisions/ADR-001-tiered-tool-output-and-state-anchor.md) | `ADR` | 采用「工作记忆摘要锚点 + 大体积工具输出落盘引用」双层上下文策略 | `Accepted` | 2026-12-05 |
 <!-- KB-AUTO-INDEX:END -->
 
 ---
