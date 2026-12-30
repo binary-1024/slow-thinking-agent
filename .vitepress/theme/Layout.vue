@@ -5,14 +5,14 @@ import DefaultTheme from 'vitepress/theme'
 <template>
   <DefaultTheme.Layout>
     <template #nav-bar-content-before>
-      <!-- 同一域名下的书房由独立站点提供。用 _self 让浏览器直接访问根路径。 -->
-      <a class="library-home" href="https://binary-1024.github.io/" target="_self"
-         aria-label="返回首页，人工智能书房" title="返回人工智能书房首页">
+      <!-- 同一域名下的书房由独立站点提供。用 _self 让浏览器直接打开书房，绕过 VitePress 路由。 -->
+      <a class="library-home" href="https://binary-1024.github.io/library/" target="_self"
+         aria-label="返回书房，人工智能书房" title="返回人工智能书房">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"
              fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
           <path d="M3.5 10.5 12 3l8.5 7.5V21H15v-7H9v7H3.5Z"/>
         </svg>
-        返回首页
+        返回书房
       </a>
     </template>
   </DefaultTheme.Layout>
