@@ -132,14 +132,15 @@ export default defineConfig({
   },
 
   themeConfig: {
+    siteTitle: '慢慢思考<span class="notes-subtitle">：Agent 开发与设计</span>',
     nav: [
-      { text: '首页', link: '/' },
-      { text: '💡 闪念池', link: '/00-inbox/' },
-      { text: '🧭 全链路推演', link: '/01-journeys/' },
-      { text: '🧪 实战经验', link: '/02-field-notes/' },
-      { text: '📚 知识库', link: '/03-knowledge-base/' },
-      { text: '📌 状态看板', link: '/STATUS' },
-      { text: '🛠️ 模板', link: '/templates/' }
+      { text: '笔记目录', link: '/' },
+      { text: '闪念池', link: '/00-inbox/' },
+      { text: '全链路推演', link: '/01-journeys/' },
+      { text: '实战经验', link: '/02-field-notes/' },
+      { text: '知识库', link: '/03-knowledge-base/' },
+      { text: '状态看板', link: '/STATUS' },
+      { text: '模板', link: '/templates/' }
     ],
 
     sidebar: [
